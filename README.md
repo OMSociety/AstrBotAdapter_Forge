@@ -13,27 +13,13 @@
 [![Stars](https://img.shields.io/github/stars/OMSociety/AstrBotAdapter_Forge)](https://github.com/OMSociety/AstrBotAdapter_Forge/stargazers)
 [![Issues](https://img.shields.io/github/issues/OMSociety/AstrBotAdapter_Forge)](https://github.com/OMSociety/AstrBotAdapter_Forge/issues)
 
-[核心特性](#核心特性) • [功能概览](#功能概览) • [快速开始](#快速开始) • [游戏内指令](#游戏内指令) • [配置项说明](#配置项说明) • [架构](#架构) • [更新日志](#更新日志)
+[功能概览](#功能概览) • [快速开始](#快速开始) • [游戏内指令](#游戏内指令) • [配置项说明](#配置项说明) • [架构](#架构) • [更新日志](#更新日志)
 
 </div>
 
-> 本项目由 AI 编写 · 移植自 [AstrBotAdapter](https://github.com/Railgun19457/AstrBotAdapter)（原作者 [railgun19457](https://github.com/Railgun19457)）
+> 移植自 [AstrBotAdapter](https://github.com/Railgun19457/AstrBotAdapter)（原作者 [railgun19457](https://github.com/Railgun19457)）
 >
-> 本仓库为 **Forge 1.20.1 服务端移植版**：移除 Bukkit / Folia / Velocity 平台与代理模式，仅保留独立模式（WS/REST）。
-
----
-
-## 核心特性
-
-| 特性 | 说明 |
-|------|------|
-| **消息互通** | 游戏内聊天 ↔ AstrBot 双向转发，支持发送者信息展示与自定义显示格式 |
-| **服务器状态监控** | 在线人数 / 内存 / 运行时间 / **TPS / MSPT** —— Forge 原生自统计，**无需前置 mod** |
-| **远程指令执行** | REST / WebSocket 远程执行服务器指令，黑白名单 + `*` 通配符过滤 |
-| **游戏内 AI 聊天** | `@` 群聊 / `#` 私聊前缀触发，思考中提示，回复格式可自定义 |
-| **玩家事件通知** | 玩家加入 / 离开服务器实时推送到 AstrBot |
-| **游戏内指令** | `/astrbot` 管理指令：状态查看 / 配置热重载 / token 管理 / 连接数查询 |
-| **配置热重载** | `/astrbot reload` 即时生效，**含端口等网络配置**（自动重启通信服务） |
+> 本仓库为 **Forge 1.20.1 服务端版本**，以独立模式（WebSocket / REST）接入，不提供 Bukkit / Folia / Velocity 平台与代理模式。
 
 ---
 
@@ -54,7 +40,7 @@
 > Forge 没有 Bukkit 的 `/tps`、`/ping` 命令，本模组通过 Forge 事件总线自行统计 tick 间隔，**不需要前置 mod，也不需要解析 `/forge tps` 命令输出**。
 
 ### 远程指令执行
-通过 REST API 远程执行服务器指令，支持黑白名单过滤：
+通过 REST API 与 WebSocket 远程执行服务器指令，支持黑白名单过滤：
 - **过滤模式** — `NONE` / `BLACKLIST` / `WHITELIST`
 - **通配符匹配** — 指令列表支持 `*` 通配符
 
@@ -181,15 +167,15 @@
 | `logQuery.maxLines` | `1000` | int | 最大返回行数 |
 | `logQuery.logFile` | `""` | string | 日志路径（相对服务器根目录），留空默认 `logs/latest.log` |
 
-### 兼容保留设置
+### 未生效设置
 | 配置项 | 默认值 | 类型 | 说明 |
 |--------|--------|------|------|
-| `updateCheck.enabled` | `true` | boolean | 兼容保留项，Forge 版本不生效 |
-| `updateCheck.notifyOps` | `true` | boolean | 兼容保留项，Forge 版本不生效 |
-| `proxyMode.enabled` | `false` | boolean | 兼容保留项，Forge 版本不支持代理模式，请保持 `false` |
-| `proxyMode.secret` | `""` | string | 兼容保留项，Forge 版本不使用 |
+| `updateCheck.enabled` | `true` | boolean | 保留键，Forge 版本不读取 |
+| `updateCheck.notifyOps` | `true` | boolean | 保留键，Forge 版本不读取 |
+| `proxyMode.enabled` | `false` | boolean | 保留键，Forge 版本不提供代理模式，请保持 `false` |
+| `proxyMode.secret` | `""` | string | 保留键，Forge 版本不读取 |
 
-> `updateCheck` 与 `proxyMode` 为上游兼容保留配置，Forge 版本不生效。
+> `updateCheck` 与 `proxyMode` 是从上游继承的配置键，Forge 版本不读取其值。
 
 ### 快速配置模板
 
