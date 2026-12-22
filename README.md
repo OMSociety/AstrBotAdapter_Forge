@@ -9,7 +9,7 @@
 [![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](https://github.com/OMSociety/AstrBotAdapter_Forge)
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-orange.svg)](https://www.minecraft.net/)
 [![Forge](https://img.shields.io/badge/Forge-47.x-green.svg)](https://files.minecraftforge.net/)
-[![License](https://img.shields.io/badge/license-MIT-orange.svg)](LICENSE)
+[![License: MIT-NA](https://img.shields.io/badge/license-MIT--NA-orange.svg)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/OMSociety/AstrBotAdapter_Forge)](https://github.com/OMSociety/AstrBotAdapter_Forge/stargazers)
 [![Issues](https://img.shields.io/github/issues/OMSociety/AstrBotAdapter_Forge)](https://github.com/OMSociety/AstrBotAdapter_Forge/issues)
 
@@ -17,8 +17,6 @@
 
 </div>
 
-> 移植自 [AstrBotAdapter](https://github.com/Railgun19457/AstrBotAdapter)（原作者 [railgun19457](https://github.com/Railgun19457)）
->
 > 本仓库为 **Forge 1.20.1 服务端版本**，以独立模式（WebSocket / REST）接入，不提供 Bukkit / Folia / Velocity 平台与代理模式。
 
 ---
@@ -268,16 +266,10 @@ REST 返回同时提供顶层扁平字段与 `servers[]` 结构，兼容孪生�
 
 > **[查看完整更新日志 →](CHANGELOG.md)**
 
-## 贡献与致谢
+## 参与贡献
 
 如遇问题请在 [GitHub Issues](https://github.com/OMSociety/AstrBotAdapter_Forge/issues) 提交，欢迎 Pull Request！
 
-- [AstrBot](https://github.com/AstrBotDevs/AstrBot) 开源聊天机器人框架
-- [AstrBotAdapter](https://github.com/Railgun19457/AstrBotAdapter) 上游插件（[railgun19457](https://github.com/Railgun19457)）
+## 许可证与致谢
 
-## 许可证与作者
-
-本项目采用 **MIT License** 开源协议（上游 [AstrBotAdapter](https://github.com/Railgun19457/AstrBotAdapter) 同样为 MIT）。
-
-**railgun19457** — AstrBotAdapter 原作者 [@Railgun19457](https://github.com/Railgun19457)<br>
-**OMSociety** — Forge 移植版维护 [@OMSociety](https://github.com/OMSociety)
+本项目由 [OMSociety](https://github.com/OMSociety) 维护，自有部分采用 [MIT-NA](LICENSE) 许可。第三方内容按各自许可使用。详见[来源与致谢](NOTICE.md)。
